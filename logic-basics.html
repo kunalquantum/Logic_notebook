@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 1: Logic Basics - Dark Tech Notebook</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">LOGIC_NOTEBOOK</div>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="index.html">Home</a></li>
+            <li class="nav-item"><a href="logic-basics.html" class="active">Day 1: Basics</a></li>
+            <li class="nav-item"><a href="conditions.html">Day 2: Conditions</a></li>
+            <li class="nav-item"><a href="loops.html">Day 3: Loops</a></li>
+            <li class="nav-item"><a href="functions.html">Day 4: Functions</a></li>
+            <li class="nav-item"><a href="recursion.html">Day 5: Recursion</a></li>
+            <li class="nav-item"><a href="problems.html">Day 6: Problems</a></li>
+        </ul>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="main-content">
+
+        <h1 class="fade-in">Day 1: Logic Basics</h1>
+        <p class="fade-in delay-1">Before we write code, we must understand how to think like a machine. Logic is the
+            universal language; syntax is just the dialect.</p>
+
+        <!-- 1. WHAT IS PROGRAMMING LOGIC? -->
+        <section class="card fade-in delay-2">
+            <h2>What is Programming Logic?</h2>
+            <div class="grid-2">
+                <div>
+                    <p>It's not about memorizing code. It's about:</p>
+                    <ul style="margin-left: 20px; color: var(--text-muted);">
+                        <li>Breaking a big problem into tiny steps.</li>
+                        <li>Predicting the flow of information.</li>
+                        <li>Telling the computer <strong>exactly</strong> what to do.</li>
+                    </ul>
+                </div>
+                <div class="logic-flow-anim" id="simple-flow">
+                    <!-- Simple Box Flow Animation -->
+                    <div class="step-box">Step 1</div>
+                    <div class="arrow">→</div>
+                    <div class="step-box">Step 2</div>
+                    <div class="arrow">→</div>
+                    <div class="step-box">Step 3</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. REAL LIFE EXAMPLE -->
+        <section class="card fade-in delay-3">
+            <h2>Real-Life Logic</h2>
+            <div class="logic-flow-anim" style="justify-content: center;">
+                <div class="step-box neon-border-red">Hungry</div>
+                <div class="arrow">→</div>
+                <div class="step-box neon-border-cyan">Find Food</div>
+                <div class="arrow">→</div>
+                <div class="step-box neon-border-green">Eat</div>
+            </div>
+        </section>
+
+        <!-- 3. UNIVERSAL LOGIC -->
+        <section class="fade-in">
+            <h2>Universal Logic</h2>
+            <p>Hover over the code to see how logic persists across syntax.</p>
+            <div class="grid-2">
+                <div class="code-block" id="multi-lang-demo">
+                    <span class="tooltip">Python: x = x + 1 <span class="tooltiptext">No semicolons, simple
+                            sync.</span></span>
+                    <span class="tooltip">Java: int x = x + 1; <span class="tooltiptext">Typed 'int', semicolon
+                            needed.</span></span>
+                    <span class="tooltip">JS: let x = x + 1; <span class="tooltiptext">'let' keyword for
+                            vars.</span></span>
+                    <span class="tooltip">Cpp: x = x + 1; <span class="tooltiptext">Similar to Java/C.</span></span>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: center;">
+                    <div class="badge-glow">Logic is Identical</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. EXECUTION PIPELINE VISUALIZER -->
+        <section class="visualizer-container fade-in" id="pipeline-visualizer">
+            <div class="visualizer-title">Deep Dive: The Execution Pipeline</div>
+            <p style="font-size: 0.9rem; margin-bottom: 20px;">Use the buttons to convert human code into machine
+                actions.</p>
+
+            <!-- Control Panel -->
+            <div class="controls" style="margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn-small" onclick="generateAST()">1. Generate AST</button>
+                <button class="btn btn-small" onclick="generateAssembly()">2. Generate Assembly</button>
+                <button class="btn btn-small" onclick="generateBytes()">3. Generate Bytes</button>
+                <button class="btn btn-small btn-secondary" onclick="runCPUCycle()">4. Run CPU Cycle</button>
+                <button class="btn btn-small" style="border-color: #333; color: #666;"
+                    onclick="resetPipeline()">Reset</button>
+            </div>
+
+            <div class="pipeline-grid">
+                <!-- COL 1: CODE -->
+                <div class="panel">
+                    <div class="panel-label">High-Level Code</div>
+                    <textarea id="code-editor" readonly>x = 5
+x = x + 1</textarea>
+                </div>
+
+                <!-- COL 2: AST -->
+                <div class="panel">
+                    <div class="panel-label">Abstract Syntax Tree (AST)</div>
+                    <div id="ast-display" class="tree-view"></div>
+                </div>
+
+                <!-- COL 3: ASSEMBLY -->
+                <div class="panel">
+                    <div class="panel-label">Assembly (ASM)</div>
+                    <div id="asm-display" class="console-view"></div>
+                </div>
+
+                <!-- COL 4: BYTES -->
+                <div class="panel">
+                    <div class="panel-label">Machine Code (Bytes)</div>
+                    <div id="bytes-display" class="hex-view"></div>
+                </div>
+
+                <!-- COL 5: MEMORY (New!) -->
+                <div class="panel" style="border-color: var(--neon-cyan)">
+                    <div class="panel-label" style="color:var(--neon-cyan)">RAM / Registers</div>
+                    <div id="memory-display" class="memory-view" style="padding:10px;">
+                        <div style="margin-bottom:5px;">Check: <span id="mem-check">-</span></div>
+                        <div class="mem-block">Addr 0x01: <span id="reg-x-val" style="color:var(--neon-green)">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CPU CYCLE ROW -->
+            <div class="cpu-stage-container" style="margin-top: 30px;">
+                <div class="cpu-box" id="cpu-fetch">FETCH</div>
+                <div class="arrow-down">↓</div>
+                <div class="cpu-box" id="cpu-decode">DECODE</div>
+                <div class="arrow-down">↓</div>
+                <div class="cpu-box" id="cpu-execute">EXECUTE</div>
+                <div class="arrow-down">↓</div>
+                <div class="cpu-box" id="cpu-write">WRITE BACK</div>
+            </div>
+
+        </section>
+
+        <!-- SUMMARY -->
+        <section class="card fade-in">
+            <h2>Summary</h2>
+            <ul>
+                <li><strong>Logic ≠ Syntax:</strong> The thinking process is the same, symbols change.</li>
+                <li><strong>Pipeline:</strong> Code → AST → Assembly → Machine Code → Electrical Signals.</li>
+                <li><strong>Step-by-Step:</strong> Computers don't guess. They follow instructions blindly.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script src="visualizers.js"></script>
+</body>
+
+</html>

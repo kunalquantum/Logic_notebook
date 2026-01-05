@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 2: Conditions - Dark Tech Notebook</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Condition specific styles */
+        .truth-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--font-mono);
+            margin: 20px 0;
+            background: #111;
+        }
+
+        .truth-table th,
+        .truth-table td {
+            border: 1px solid #333;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .truth-table th {
+            color: var(--neon-purple);
+        }
+
+        .truth-cell-hidden {
+            background: #222;
+            cursor: pointer;
+            color: transparent;
+            transition: all 0.3s;
+        }
+
+        .truth-cell-hidden:hover {
+            background: #333;
+        }
+
+        .truth-cell-revealed {
+            background: transparent;
+            color: var(--neon-cyan);
+            animation: glow-pulse 1s;
+        }
+
+        /* If-Else Animator */
+        .branch-visualizer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 40px;
+            background: #000;
+            border: 1px solid #333;
+            position: relative;
+            min-height: 400px;
+        }
+
+        .branch-node {
+            padding: 15px 30px;
+            border-radius: 8px;
+            background: #222;
+            border: 2px solid #555;
+            font-family: var(--font-mono);
+            z-index: 2;
+        }
+
+        .condition-diamond {
+            transform: rotate(45deg);
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1a1a1a;
+            border: 2px solid var(--neon-purple);
+            margin: 20px 0;
+        }
+
+        .condition-text {
+            transform: rotate(-45deg);
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        .branch-paths {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            position: relative;
+        }
+
+        .branch-block {
+            width: 150px;
+            padding: 20px;
+            background: #111;
+            border: 1px solid #333;
+            text-align: center;
+            opacity: 0.3;
+            transition: all 0.5s;
+        }
+
+        .branch-block.active-block {
+            opacity: 1;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.2);
+        }
+
+        .path-ball {
+            width: 20px;
+            height: 20px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            position: absolute;
+            top: 140px;
+            /* Start at diamond */
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px var(--neon-cyan);
+            display: none;
+            z-index: 10;
+        }
+
+        @keyframes moveLeft {
+            0% {
+                top: 140px;
+                left: 50%;
+            }
+
+            50% {
+                top: 200px;
+                left: 25%;
+            }
+
+            100% {
+                top: 250px;
+                left: 25%;
+            }
+        }
+
+        @keyframes moveRight {
+            0% {
+                top: 140px;
+                left: 50%;
+            }
+
+            50% {
+                top: 200px;
+                left: 75%;
+            }
+
+            100% {
+                top: 250px;
+                left: 75%;
+            }
+        }
+
+        /* Debug Simulator */
+        .debug-panel {
+            font-family: var(--font-mono);
+            background: #0f0f0f;
+            padding: 20px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #ccc;
+        }
+
+        .debug-line {
+            padding: 5px;
+            cursor: pointer;
+            border-bottom: 1px dashed #333;
+        }
+
+        .debug-line:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .debug-line.error {
+            background: rgba(255, 59, 59, 0.1);
+            color: var(--neon-red);
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">LOGIC_NOTEBOOK</div>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="index.html">Home</a></li>
+            <li class="nav-item"><a href="logic-basics.html">Day 1: Basics</a></li>
+            <li class="nav-item"><a href="conditions.html" class="active">Day 2: Conditions</a></li>
+            <li class="nav-item"><a href="loops.html">Day 3: Loops</a></li>
+            <li class="nav-item"><a href="functions.html">Day 4: Functions</a></li>
+            <li class="nav-item"><a href="recursion.html">Day 5: Recursion</a></li>
+            <li class="nav-item"><a href="problems.html">Day 6: Problems</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <h1 class="fade-in">Day 2: Conditions</h1>
+        <p class="fade-in delay-1">Computer programs aren't just straight lines. They make decisions based on data. "If
+            this, then that."</p>
+
+        <!-- 1. TRUTH ENGINE (V2 Upgrade) -->
+        <section class="card fade-in delay-2">
+            <h2>The Truth Engine</h2>
+            <div class="grid-2">
+                <div>
+                    <p>Enter any boolean logic below to test the engine:</p>
+                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                        <input type="text" id="truth-input" placeholder="true && false"
+                            style="background:#222; border:1px solid #444; color:#fff; padding:10px; flex:1; font-family:var(--font-mono);">
+                        <button class="btn btn-small" onclick="runTruthEngine()">EVALUATE</button>
+                    </div>
+                </div>
+                <div style="text-align:center;">
+                    <h3 id="truth-result" style="color:var(--text-muted); font-size:2rem;">Waiting...</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. IF-ELSE FLOW ANIMATOR -->
+        <section class="visualizer-container fade-in">
+            <div class="visualizer-title">Branch Visualizer</div>
+
+            <div class="controls" style="text-align: center; margin-bottom: 20px;">
+                <span id="condition-status" style="margin-right: 15px; color: var(--text-muted);">x = 5</span>
+                <button class="btn btn-small" onclick="toggleCondition()">Change Input (x = 15)</button>
+                <button class="btn btn-small btn-secondary" onclick="runBranch()">Run Logic</button>
+            </div>
+
+            <div class="branch-visualizer">
+                <div class="branch-node">Start</div>
+
+                <!-- Diamond -->
+                <div class="condition-diamond" id="diamond">
+                    <div class="condition-text">Is x > 10?</div>
+                </div>
+
+                <!-- Paths Container -->
+                <div class="branch-paths">
+                    <div style="flex:1; display:flex; flex-direction:column; align-items:center;">
+                        <div style="color: var(--neon-green); margin-bottom: 5px;">TRUE</div>
+                        <div class="branch-block" id="block-true">
+                            <h4 style="color:var(--neon-green)">Block A</h4>
+                            <p style="font-size:0.8rem">Print "High"</p>
+                        </div>
+                    </div>
+
+                    <div style="flex:1; display:flex; flex-direction:column; align-items:center;">
+                        <div style="color: var(--neon-red); margin-bottom: 5px;">FALSE</div>
+                        <div class="branch-block" id="block-false">
+                            <h4 style="color:var(--neon-red)">Block B</h4>
+                            <p style="font-size:0.8rem">Print "Low"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Animated Ball -->
+                <div class="path-ball" id="path-ball"></div>
+            </div>
+        </section>
+
+        <!-- 3. DEBUGGING SIMULATOR (V2 Upgrade) -->
+        <section class="card fade-in delay-3">
+            <h2>Simulator: Find the Bug</h2>
+            <p>One of these lines has a logic error. Click to debug.</p>
+            <div class="debug-panel">
+                <div class="debug-line" onclick="debugLine(this, false)">x = 10;</div>
+                <div class="debug-line" onclick="debugLine(this, true)">if (x = 20) { ... }</div>
+                <div class="debug-line" onclick="debugLine(this, false)"> print("Hello");</div>
+                <div class="debug-line" onclick="debugLine(this, false)">}</div>
+            </div>
+            <div id="debug-msg" style="margin-top:10px; height:20px; color:var(--neon-red)"></div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script src="visualizers.js"></script>
+</body>
+
+</html>

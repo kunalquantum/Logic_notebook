@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 6: Problems - Dark Tech Notebook</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .problem-card {
+            border: 1px solid #333;
+            background: #0f0f0f;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .problem-options button {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+            text-align: left;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #ccc;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .problem-options button:hover {
+            background: #252525;
+            border-color: #555;
+        }
+
+        .problem-options button.correct {
+            border-color: var(--neon-green);
+            background: rgba(59, 255, 143, 0.1);
+            color: var(--neon-green);
+        }
+
+        .problem-options button.wrong {
+            border-color: var(--neon-red);
+            background: rgba(255, 59, 59, 0.1);
+            color: var(--neon-red);
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">LOGIC_NOTEBOOK</div>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="index.html">Home</a></li>
+            <li class="nav-item"><a href="logic-basics.html">Day 1: Basics</a></li>
+            <li class="nav-item"><a href="conditions.html">Day 2: Conditions</a></li>
+            <li class="nav-item"><a href="loops.html">Day 3: Loops</a></li>
+            <li class="nav-item"><a href="functions.html">Day 4: Functions</a></li>
+            <li class="nav-item"><a href="recursion.html">Day 5: Recursion</a></li>
+            <li class="nav-item"><a href="problems.html" class="active">Day 6: Problems</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <h1 class="fade-in">Day 6: Applied Logic</h1>
+        <p class="fade-in delay-1">Theory is nice. But can you actually think like a compiler? Test your skills.</p>
+
+        <!-- 1. PREDICT THE OUTPUT -->
+        <section class="card fade-in delay-2">
+            <h2>Simulator: Predict the Output</h2>
+            <div class="grid-2">
+                <div class="code-block">
+                    <span>x = 10</span>
+                    <span>if (x > 5) {</span>
+                    <span style="margin-left:20px">x = x * 2</span>
+                    <span>} else {</span>
+                    <span style="margin-left:20px">x = x + 1</span>
+                    <span>}</span>
+                    <span>print(x)</span>
+                </div>
+                <div>
+                    <div class="problem-options" id="p1-options">
+                        <button onclick="checkAnswer(this, false)">11</button>
+                        <button onclick="checkAnswer(this, true)">20</button>
+                        <button onclick="checkAnswer(this, false)">10</button>
+                        <button onclick="checkAnswer(this, false)">Error</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. LOGIC FILL IN -->
+        <section class="visualizer-container fade-in">
+            <div class="visualizer-title">Fill the Logic</div>
+            <p style="text-align:center; color:#888; margin-bottom: 20px;">Complete the loop to print numbers 0 to 4.
+            </p>
+
+            <div
+                style="display:flex; justify-content:center; gap:10px; font-family:var(--font-mono); font-size:1.1rem; align-items:center;">
+                <span>for (i = 0; i < </span>
+                        <input type="number" id="logic-input-1"
+                            style="width:50px; background:#222; border:1px solid #444; color:#fff; padding:5px; border-radius:4px;">
+                        <span>; i++)</span>
+            </div>
+
+            <div style="text-align:center; margin-top:20px;">
+                <button class="btn btn-small btn-secondary" onclick="checkLogicFill()">Check Code</button>
+                <div id="logic-feedback" style="margin-top:10px; height:20px; color:var(--neon-cyan)"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        function checkAnswer(btn, isCorrect) {
+            const parent = btn.parentElement;
+            const buttons = parent.querySelectorAll('button');
+            buttons.forEach(b => {
+                b.classList.remove('correct', 'wrong');
+                b.disabled = true; // disable after choice
+            });
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+            } else {
+                btn.classList.add('wrong');
+            }
+        }
+
+        function checkLogicFill() {
+            const val = document.getElementById('logic-input-1').value;
+            const fb = document.getElementById('logic-feedback');
+            if (val == '5') {
+                fb.innerText = "Correct! i will be 0, 1, 2, 3, 4.";
+                fb.style.color = "var(--neon-green)";
+            } else {
+                fb.innerText = "Try again. Remember loop stops WHEN condition is false.";
+                fb.style.color = "var(--neon-red)";
+            }
+        }
+    </script>
+</body>
+
+</html>

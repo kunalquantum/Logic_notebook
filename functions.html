@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 4: Functions - Dark Tech Notebook</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .stack-container {
+            border: 2px solid #333;
+            border-bottom: none;
+            height: 300px;
+            width: 250px;
+            margin: 0 auto;
+            background: #111;
+            display: flex;
+            flex-direction: column-reverse;
+            padding: 10px;
+            overflow-y: hidden;
+            position: relative;
+        }
+
+        .stack-container::after {
+            content: "STACK MEMORY";
+            position: absolute;
+            bottom: -30px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: #555;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .stack-frame {
+            background: #222;
+            border: 1px solid var(--neon-cyan);
+            border-radius: 6px;
+            padding: 10px;
+            margin-top: 10px;
+            animation: pushFrame 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .stack-frame.popping {
+            animation: popFrame 0.5s forwards;
+        }
+
+        .frame-header {
+            font-weight: bold;
+            color: var(--neon-purple);
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 5px;
+            margin-bottom: 5px;
+        }
+
+        .frame-vars {
+            font-size: 0.8rem;
+            color: #aaa;
+            font-family: var(--font-mono);
+        }
+
+        @keyframes pushFrame {
+            from {
+                transform: translateY(-50px) scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes popFrame {
+            to {
+                transform: translateX(100px) rotate(10deg);
+                opacity: 0;
+            }
+        }
+
+        /* Parameter Binding Visualizer */
+        .param-binding-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 40px;
+            background: #050505;
+            border: 1px solid #222;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .code-box {
+            background: #111;
+            padding: 15px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            font-family: var(--font-mono);
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .var-dot {
+            width: 30px;
+            height: 30px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #000;
+            font-weight: bold;
+            position: absolute;
+            transition: all 1s ease-in-out;
+            opacity: 0;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">LOGIC_NOTEBOOK</div>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="index.html">Home</a></li>
+            <li class="nav-item"><a href="logic-basics.html">Day 1: Basics</a></li>
+            <li class="nav-item"><a href="conditions.html">Day 2: Conditions</a></li>
+            <li class="nav-item"><a href="loops.html">Day 3: Loops</a></li>
+            <li class="nav-item"><a href="functions.html" class="active">Day 4: Functions</a></li>
+            <li class="nav-item"><a href="recursion.html">Day 5: Recursion</a></li>
+            <li class="nav-item"><a href="problems.html">Day 6: Problems</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <h1 class="fade-in">Day 4: Functions</h1>
+        <p class="fade-in delay-1">Don't repeat yourself (DRY). Bundle logic into reusable black boxes.</p>
+
+        <!-- 1. CALL STACK VISUALIZER -->
+        <section class="visualizer-container fade-in delay-2">
+            <div class="visualizer-title">The Call Stack</div>
+            <div class="grid-2">
+                <div>
+                    <div class="controls" style="display:flex; flex-direction:column; gap:10px;">
+                        <button class="btn btn-small" onclick="callFunction('main')">Call main()</button>
+                        <button class="btn btn-small" onclick="callFunction('greet')">Call greet()</button>
+                        <button class="btn btn-small btn-secondary" onclick="returnFunction()">Return</button>
+                        <button class="btn btn-small" style="border-color:#333; color:#666;"
+                            onclick="resetStack()">Clear Stack</button>
+                    </div>
+                </div>
+                <div class="stack-container" id="stack-view">
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PARAMETER BINDING (V2 Upgrade) -->
+        <section class="card fade-in delay-3">
+            <h2>Parameter Binding</h2>
+            <p>How data passes from caller to callee.</p>
+            <div class="param-binding-container">
+                <!-- Caller -->
+                <div class="code-box">
+                    <div style="color:var(--text-muted); font-size:0.8rem; margin-bottom:5px;">Caller</div>
+                    <div>add(3, 5)</div>
+                    <div id="caller-spot"></div>
+                </div>
+
+                <!-- Arrow -->
+                <div style="font-size:2rem; color:#333;">➔</div>
+
+                <!-- Callee -->
+                <div class="code-box">
+                    <div style="color:var(--text-muted); font-size:0.8rem; margin-bottom:5px;">Function</div>
+                    <div>add(a, b)</div>
+                </div>
+
+                <!-- Animated Dots -->
+                <div class="var-dot" id="dot-a">3</div>
+                <div class="var-dot" id="dot-b">5</div>
+            </div>
+            <div style="text-align:center; margin-top:20px;">
+                <button class="btn btn-small" onclick="animateParams()">Simulate Pass</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script src="visualizers.js"></script>
+</body>
+
+</html>

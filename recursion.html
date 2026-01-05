@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 5: Recursion - Dark Tech Notebook</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .rec-stack-container {
+            border: 2px dashed #444;
+            height: 300px;
+            background: #111;
+            padding: 10px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column-reverse;
+        }
+
+        .rec-frame {
+            background: #222;
+            border: 1px solid var(--neon-cyan);
+            color: #fff;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            animation: pushRec 0.3s ease-out;
+        }
+
+        .rec-frame.base-case {
+            border-color: var(--neon-green);
+            background: rgba(59, 255, 143, 0.1);
+        }
+
+        .rec-frame.overflow {
+            border-color: var(--neon-red);
+            background: rgba(255, 59, 59, 0.2);
+            color: var(--neon-red);
+        }
+
+        @keyframes pushRec {
+            from {
+                transform: translateX(-20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Recursion Tree */
+        .tree-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #050505;
+            padding: 20px;
+            border: 1px solid #222;
+            border-radius: 8px;
+            min-height: 250px;
+        }
+
+        .tree-node-visual {
+            background: #222;
+            border: 1px solid var(--neon-purple);
+            padding: 8px 12px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            /* spacing between levels */
+            position: relative;
+            animation: fadeInNode 0.5s forwards;
+            font-size: 0.8rem;
+            color: #ccc;
+        }
+
+        .tree-node-visual::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            width: 1px;
+            height: 20px;
+            background: #444;
+            z-index: 0;
+        }
+
+        .tree-node-visual:last-child::after {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">LOGIC_NOTEBOOK</div>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="index.html">Home</a></li>
+            <li class="nav-item"><a href="logic-basics.html">Day 1: Basics</a></li>
+            <li class="nav-item"><a href="conditions.html">Day 2: Conditions</a></li>
+            <li class="nav-item"><a href="loops.html">Day 3: Loops</a></li>
+            <li class="nav-item"><a href="functions.html">Day 4: Functions</a></li>
+            <li class="nav-item"><a href="recursion.html" class="active">Day 5: Recursion</a></li>
+            <li class="nav-item"><a href="problems.html">Day 6: Problems</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <h1 class="fade-in">Day 5: Recursion</h1>
+        <p class="fade-in delay-1">The function calls itself. Sounds infinite? Not if you have a Base Case.</p>
+
+        <!-- 1. STACK SIMULATOR -->
+        <section class="visualizer-container fade-in delay-2">
+            <div class="visualizer-title">Recursion Stack (LIFO)</div>
+            <div class="grid-2">
+                <div>
+                    <div class="code-block">
+                        <span>function factorial(n) {</span>
+                        <span style="margin-left: 20px;">if (n == 1) return 1;</span>
+                        <span style="margin-left: 20px;">return n * factorial(n-1);</span>
+                        <span>}</span>
+                    </div>
+                    <div class="controls" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                        <button class="btn btn-small" onclick="stepRecursion()">Step Recurse</button>
+                        <button class="btn btn-small btn-secondary" onclick="resetRecursion()">Reset</button>
+                        <button class="btn btn-small" style="border-color:var(--neon-red); color:var(--neon-red);"
+                            onclick="triggerOverflow()">Simulate Overflow</button>
+                    </div>
+                    <p id="rec-status" style="height:40px; color:var(--text-muted); font-size:0.9rem;">Click "Step
+                        Recurse" to call factorial(3).</p>
+                </div>
+
+                <div class="rec-stack-container" id="rec-stack">
+                    <!-- Frames go here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. RECURSION TREE (V2 Upgrade) -->
+        <section class="card fade-in delay-3">
+            <h2>Recursion Tree</h2>
+            <p>Visualizing the branching (or linear depth) of calls.</p>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <button class="btn btn-small" onclick="generateRecTree()">Generate Tree for f(5)</button>
+            </div>
+            <div class="tree-container" id="tree-container">
+                <p style="color:#666; font-style:italic;">Tree will appear here...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script src="visualizers.js"></script>
+</body>
+
+</html>

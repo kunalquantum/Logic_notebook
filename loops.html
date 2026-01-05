@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 3: Loops - Dark Tech Notebook</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">LOGIC_NOTEBOOK</div>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="index.html">Home</a></li>
+            <li class="nav-item"><a href="logic-basics.html">Day 1: Basics</a></li>
+            <li class="nav-item"><a href="conditions.html">Day 2: Conditions</a></li>
+            <li class="nav-item"><a href="loops.html" class="active">Day 3: Loops</a></li>
+            <li class="nav-item"><a href="functions.html">Day 4: Functions</a></li>
+            <li class="nav-item"><a href="recursion.html">Day 5: Recursion</a></li>
+            <li class="nav-item"><a href="problems.html">Day 6: Problems</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <h1 class="fade-in">Day 3: Loops</h1>
+        <p class="fade-in delay-1">Doing the same thing over and over again? Don't copy-paste. Loop.</p>
+
+        <!-- 1. LOOP FLOW ANIMATOR -->
+        <section class="visualizer-container fade-in delay-2">
+            <div class="visualizer-title">Loop Flow Visualizer</div>
+            <div class="grid-2">
+                <div>
+                    <div class="code-block">
+                        <span>for (int i = 0; i < 3; i++) {</span>
+                                <span style="margin-left: 20px;">print("Loop " + i);</span>
+                                <span>}</span>
+                    </div>
+                    <div class="controls" style="display:flex; gap:10px; margin-bottom:20px;">
+                        <button class="btn btn-small" onclick="startLoop()">Start Loop</button>
+                        <button class="btn btn-small btn-secondary" onclick="resetLoop()">Reset</button>
+                    </div>
+                </div>
+
+                <div class="logic-flow-anim" style="flex-direction:column; background:transparent;">
+                    <div class="step-box" id="loop-init">Initialization (i=0)</div>
+                    <div class="arrow-down">↓</div>
+                    <div class="step-box" id="loop-cond">Condition (i&lt;3)</div>
+                    <div style="display:flex; gap:20px; align-items:center;">
+                        <div class="step-box" id="loop-body" style="border-color:var(--neon-purple)">Body</div>
+                        <div class="arrow">←</div>
+                        <div class="step-box" id="loop-inc">Increment (i++)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top:20px; text-align:center;">
+                <span id="loop-counter" style="font-size:2rem; font-family:var(--font-mono); color:var(--neon-green)">i
+                    = ?</span>
+            </div>
+        </section>
+
+        <!-- 2. TRACE TABLE (V2 Upgrade) -->
+        <section class="card fade-in delay-3">
+            <h2>Trace Table</h2>
+            <p>Track exactly what happens in memory at each step.</p>
+            <table class="trace-table" id="trace-table">
+                <thead>
+                    <tr>
+                        <th>Iteration</th>
+                        <th>i value</th>
+                        <th>Condition (i < 3)</th>
+                        <th>Output</th>
+                    </tr>
+                </thead>
+                <tbody id="trace-body">
+                    <tr>
+                        <td colspan="4" style="color:#666">Click "Start Loop" above to trace...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 3. INFINITE LOOP DETECTOR (V2 Upgrade) -->
+        <section class="visualizer-container fade-in">
+            <div class="visualizer-title">Trap: Infinite Loops</div>
+            <div class="grid-2">
+                <div class="code-block" style="border-left-color: var(--neon-red);">
+                    <span>while (x > 0) {</span>
+                    <span style="margin-left:20px;">print("Forever...");</span>
+                    <span style="margin-left:20px;">// x is never changed!</span>
+                    <span>}</span>
+                </div>
+                <div style="text-align:center;">
+                    <button class="btn btn-small" style="border-color:var(--neon-red); color:var(--neon-red);"
+                        onclick="triggerInfiniteLoop()">Simulate Crash</button>
+                    <div id="infinite-warning"
+                        style="margin-top:20px; height: 50px; display:flex; align-items:center; justify-content:center;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script src="visualizers.js"></script>
+</body>
+
+</html>
